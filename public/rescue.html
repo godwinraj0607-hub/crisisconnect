@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rescue Center</title>
+</head>
+
+<body>
+
+<h1>🚑 Rescue Command Center</h1>
+
+<p id="alert">Waiting for alerts...</p>
+
+<script>
+setInterval(()=>{
+
+let alert = localStorage.getItem("relay");
+
+if(alert){
+document.getElementById("alert").innerText="🚨 ALERT: "+alert;
+}
+
+},1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Civilian Device</title>
+</head>
+
+<body>
+
+<h1>Civilian Device</h1>
+
+<button onclick="sendSOS()">🚨 SEND SOS</button>
+
+<script>
+function sendSOS(){
+localStorage.setItem("sos","Emergency Help Needed");
+alert("SOS Sent");
+}
+</script>
+
+</body>
+</html>

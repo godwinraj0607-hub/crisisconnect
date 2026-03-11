@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>CrisisConnect Demo</title>
+
+<style>
+
+body{
+font-family:Arial;
+display:flex;
+gap:20px;
+padding:20px;
+}
+
+.panel{
+border:2px solid black;
+padding:20px;
+width:30%;
+text-align:center;
+}
+
+#sos{
+background:red;
+color:white;
+font-size:25px;
+padding:20px;
+border:none;
+border-radius:50%;
+}
+
+.alert{
+color:red;
+font-size:22px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Civilian App -->
+<div class="panel">
+<h2>Civilian Device</h2>
+
+<button id="sos" onclick="sendSOS()">🚨 SOS</button>
+
+<p id="civilianStatus">Waiting...</p>
+</div>
+
+<!-- Relay Node -->
+<div class="panel">
+<h2>Mesh Relay Node</h2>
+
+<p id="relayStatus">Listening for signals...</p>
+</div>
+
+<!-- Rescue Center -->
+<div class="panel">
+<h2>Rescue Command Center</h2>
+
+<p id="rescueStatus">Waiting for alerts...</p>
+</div>
+
+
+<script>
+
+function sendSOS(){
+
+localStorage.setItem("sosSignal","Emergency");
+
+document.getElementById("civilianStatus").innerText="SOS Sent";
+
+}
+
+setInterval(()=>{
+
+let sos = localStorage.getItem("sosSignal");
+
+if(sos){
+
+document.getElementById("relayStatus").innerText="SOS Received - Forwarding";
+
+localStorage.setItem("relaySignal",sos);
+
+}
+
+},1000);
+
+
+setInterval(()=>{
+
+let alert = localStorage.getItem("relaySignal");
+
+if(alert){
+
+document.getElementById("rescueStatus").innerHTML="🚨 EMERGENCY ALERT RECEIVED";
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>

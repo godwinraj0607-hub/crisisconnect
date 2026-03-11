@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Relay Node</title>
+</head>
+
+<body>
+
+<h1>Mesh Relay Node</h1>
+
+<p id="status">Listening for SOS...</p>
+
+<script>
+setInterval(()=>{
+
+let alert = localStorage.getItem("sos");
+
+if(alert){
+document.getElementById("status").innerText="SOS Received - Forwarding";
+localStorage.setItem("relay",alert);
+}
+
+},1000);
+</script>
+
+</body>
+</html>
